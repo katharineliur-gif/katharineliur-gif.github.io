@@ -35,6 +35,8 @@
     .action{display:inline-flex;align-items:center;gap:8px;border:1px solid #c7dedd;background:#fff;color:var(--ink);padding:11px 15px;border-radius:11px;font-weight:800;box-shadow:0 5px 15px rgba(28,78,75,.05);transition:.18s ease}
     .action:hover{transform:translateY(-1px);border-color:#94c9c3}
     .action.primary{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+    .action.pdf{background:#fff8f7;border-color:#efd3cf;color:#a64c45}
+    .action.pdf:hover{border-color:#dba8a2;background:#fff3f1}
     .action svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
     .hero{background:linear-gradient(116deg,#103b3b 0,#0f5e59 67%,#11877d 100%);color:#fff;border-radius:22px;padding:25px 28px;box-shadow:0 18px 44px rgba(12,76,72,.18);position:relative;overflow:hidden;margin-bottom:17px}
     .hero:after{content:"";position:absolute;right:-5rem;top:-8rem;width:26rem;height:26rem;border-radius:50%;border:75px solid rgba(255,255,255,.055)}
@@ -225,6 +227,47 @@
     .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,18px);background:#173b3b;color:#fff;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.22s;z-index:99}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     .loading .primary{opacity:.7;pointer-events:none}
+    @media print{
+      @page{size:A4 landscape;margin:8mm}
+      *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+      html,body{background:#fff!important}
+      body{min-height:auto}
+      .app{width:100%;max-width:none;margin:0;padding:0;background:#fff}
+      .controls,.toast,.table-tools{display:none!important}
+      .topbar{margin-bottom:16px}
+      .table-wrap,.region-matrix-wrap,.wave-vertical{max-height:none!important;overflow:visible!important}
+      table{min-width:100%!important;font-size:10px}
+      thead{display:table-header-group}
+      th{position:static;font-size:9px}
+      .sort-button{padding:8px 6px;font-size:9px}
+      td{padding:8px 6px}
+      tr,.hero,.overview,.compare,.mix,.product-break,.analysis-break,.product-kpi,.dimension-kpi{break-inside:avoid;page-break-inside:avoid}
+      .card,.hero{box-shadow:none}
+      .footnote{break-inside:avoid;page-break-inside:avoid}
+      .product-matrix-scroll{overflow:visible!important}
+      .product-matrix{min-width:0!important;width:100%!important}
+      .matrix-row{grid-template-columns:60px 72px repeat(var(--group-count),40px 54px 44px 66px 50px)!important}
+      .matrix-cell{padding:7px 2px;font-size:9px}
+      .matrix-cell.sticky-a,.matrix-cell.sticky-b,.matrix-row.group-head,.matrix-row.sub-head{position:static}
+      .matrix-group-title{padding:7px 3px}
+      .matrix-group-title strong{font-size:11px}
+      .matrix-group-title span{font-size:7px}
+      .matrix-sub-label{font-size:8px}
+      .matrix-major{font-size:11px}.matrix-middle{font-size:10px}
+      .wave-card{padding:14px}
+      .wave-card .card-head{margin-bottom:6px}
+      .wave-card .product-kpis{margin-bottom:7px}
+      .wave-card .product-kpi{padding:7px 9px}
+      .wave-card .product-kpi .value{font-size:17px}
+      .wave-card .product-kpi .note{margin-top:2px}
+      .wave-card .subpanel{padding-top:6px}
+      .wave-card .subhead{margin-bottom:4px}
+      .wave-vertical{padding:5px}
+      .wave-column-head,.wave-data-row{gap:7px;min-width:100%}
+      .wave-column-head{padding:4px 8px;font-size:9px}
+      .wave-data-row{padding:4px 8px;font-size:10px}
+      .wave-data-row.theme-start{margin-top:2px}
+    }
     @media(max-width:1100px){.topbar{flex-direction:column}.controls{justify-content:flex-start}.hero-grid{grid-template-columns:1fr}.overview,.compare,.mix{grid-column:span 6}.mix{grid-column:1/-1}.product-kpis,.dimension-kpis{grid-template-columns:repeat(2,1fr)}.product-layout{grid-template-columns:1fr}.dimension-grid{grid-template-columns:1fr}.store-compare-groups{grid-template-columns:1fr}.wave-vertical{max-width:100%;min-width:0;overflow-x:auto}}
     @media(max-width:720px){.app{padding:20px 14px 32px}h1{font-size:25px}.hero{padding:21px}.hero-kpis{grid-template-columns:repeat(2,1fr)}.overview,.compare,.mix{grid-column:1/-1}.controls{width:100%}.segment{width:100%;order:3}.segment button{flex:1}.action{flex:1;justify-content:center}.footnote{flex-direction:column}.product-break,.analysis-break{align-items:flex-start;flex-direction:column}.product-kpis,.dimension-kpis{grid-template-columns:repeat(2,1fr)!important}.wave-context{grid-template-columns:1fr}.compare-cards,.store-triple{grid-template-columns:1fr}.matrix-row{grid-template-columns:62px 76px repeat(var(--group-count),58px 66px 58px 72px 86px)}.matrix-cell.sticky-b{left:62px}}
   </style>
@@ -250,6 +293,10 @@
         <button class="action primary" id="exportPpt" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>
           导出 PPT
+        </button>
+        <button class="action pdf" id="exportPdf" type="button" title="将当前看板完整导出为 PDF">
+          <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v5h5M9.5 13h5M9.5 16h5"/></svg>
+          导出 PDF
         </button>
       </div>
     </header>
@@ -645,11 +692,26 @@
       }catch(err){console.error(err);toast(`导出失败：${err.message||err}`)}finally{document.body.classList.remove("loading");$("exportPpt").lastChild.textContent=" 导出 PPT"}
     }
 
+    async function exportPdf(){
+      const button=$("exportPdf"),originalTitle=document.title;
+      document.body.classList.add("loading");button.lastChild.textContent=" 准备中…";
+      try{
+        const date=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}).replaceAll("/","-");
+        document.title=`经销商达成率汇总看板_${state.mode}_${date}`;
+        toast("请在打印窗口选择“另存为 PDF”并保存");
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        window.print();
+      }catch(err){console.error(err);toast(`PDF 导出失败：${err.message||err}`)}finally{
+        document.title=originalTitle;document.body.classList.remove("loading");button.lastChild.textContent=" 导出 PDF";
+      }
+    }
+
     document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.mode;render()}));
     document.querySelectorAll("[data-detail-sort]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.detailSort;if(state.detailSort===key)state.detailSortDir=state.detailSortDir==="asc"?"desc":"asc";else{state.detailSort=key;state.detailSortDir="asc"}renderTable()}));
     $("search").addEventListener("input",e=>{state.query=e.target.value;renderTable()});$("belowOnly").addEventListener("change",e=>{state.belowOnly=e.target.checked;renderTable()});
     $("excelFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=parseWorkbook(await file.arrayBuffer(),file.name);state.rows=parsed.rows;if(parsed.skc)state.skc=parsed.skc;if(parsed.wave)state.wave=parsed.wave;state.source=parsed.source;$("updatedAt").textContent=`已导入：${file.name} · ${new Date().toLocaleString("zh-CN")}`;render();toast(`已载入 ${parsed.rows.length} 条经销商记录及货品分析`)}catch(err){console.error(err);toast(err.message||"Excel 读取失败")}finally{e.target.value=""}});
     $("exportPpt").addEventListener("click",exportPpt);
+    $("exportPdf").addEventListener("click",exportPdf);
     render();
   </script>
 </body>
