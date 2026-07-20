@@ -37,6 +37,8 @@
     .action.primary{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
     .action.pdf{background:#fff8f7;border-color:#efd3cf;color:#a64c45}
     .action.pdf:hover{border-color:#dba8a2;background:#fff3f1}
+    .action.mobile-pdf{background:#eef8ff;border-color:#cfe2ee;color:#315f78}
+    .action.mobile-pdf:hover{border-color:#9fc5d8;background:#e7f5fc}
     .action svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
     .hero{background:linear-gradient(116deg,#103b3b 0,#0f5e59 67%,#11877d 100%);color:#fff;border-radius:22px;padding:25px 28px;box-shadow:0 18px 44px rgba(12,76,72,.18);position:relative;overflow:hidden;margin-bottom:17px}
     .hero:after{content:"";position:absolute;right:-5rem;top:-8rem;width:26rem;height:26rem;border-radius:50%;border:75px solid rgba(255,255,255,.055)}
@@ -227,6 +229,8 @@
     .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,18px);background:#173b3b;color:#fff;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.22s;z-index:99}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     .loading .primary{opacity:.7;pointer-events:none}
+    .mobile-pdf-view{display:none}
+    @page mobile{size:A4 portrait;margin:7mm}
     @media print{
       @page{size:A4 landscape;margin:8mm}
       *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
@@ -267,6 +271,40 @@
       .wave-column-head{padding:4px 8px;font-size:9px}
       .wave-data-row{padding:4px 8px;font-size:10px}
       .wave-data-row.theme-start{margin-top:2px}
+      body.mobile-pdf-export .app{display:none!important}
+      body.mobile-pdf-export .mobile-pdf-view{display:block!important;page:mobile;width:100%;color:#173638;background:#fff;font-size:12px;line-height:1.45}
+      .mp-page,.mp-section{break-after:page;page-break-after:always}
+      .mp-section:last-child{break-after:auto;page-break-after:auto}
+      .mp-cover{min-height:250mm;display:flex;flex-direction:column;padding:6mm 3mm 3mm}
+      .mp-eyebrow{font-size:10px;letter-spacing:.12em;color:#0c756f;font-weight:900;text-transform:uppercase}
+      .mp-cover h1{font-size:28px;margin:10px 0 7px;letter-spacing:-.03em}
+      .mp-meta{font-size:11px;color:#698083;display:flex;gap:8px;flex-wrap:wrap}
+      .mp-hero{margin-top:18px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#103b3b,#11877d);color:#fff}
+      .mp-hero h2{font-size:19px;margin:0 0 8px}.mp-hero p{font-size:12px;color:#cce6e3;margin:0;line-height:1.65}
+      .mp-kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+      .mp-kpi{padding:13px;border:1px solid #d9e8e7;border-radius:13px;background:#f4faf9;break-inside:avoid}
+      .mp-kpi span,.mp-metric span{display:block;color:#698083;font-size:9px;margin-bottom:4px}
+      .mp-kpi strong{font-size:20px}.mp-kpi small{display:block;color:#829798;font-size:9px;margin-top:4px}
+      .mp-cover-note{margin-top:auto;padding:14px;border-radius:12px;background:#eef7f5;color:#456466;font-size:10px;line-height:1.65}
+      .mp-section{padding:4mm 2mm 2mm}
+      .mp-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #0c756f;padding-bottom:9px;margin-bottom:12px}
+      .mp-section-head h2{font-size:20px;margin:0}.mp-section-head span{font-size:9px;color:#698083;text-align:right}
+      .mp-summary-card,.mp-dealer-card,.mp-wave-card{border:1px solid #d9e8e7;border-radius:13px;background:#fff;padding:12px;margin-bottom:9px;break-inside:avoid;page-break-inside:avoid}
+      .mp-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.mp-card-head strong{font-size:14px}.mp-rate{font-size:16px;font-weight:900;color:#0c756f}
+      .mp-card-meta{color:#698083;font-size:9px;margin-top:-3px;margin-bottom:8px}
+      .mp-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+      .mp-metric{padding:8px;border-radius:9px;background:#f4faf9}.mp-metric strong{font-size:12px}
+      .mp-progress{height:7px;border-radius:99px;background:#e4efed;overflow:hidden;margin-top:8px}.mp-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#20aa9b,#0c756f)}
+      .mp-scope{margin-bottom:15px}.mp-scope h3{font-size:15px;margin:0 0 7px;color:#0c756f}
+      .mp-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9px;margin-bottom:12px}
+      .mp-table th{position:static;background:#eaf6f4;color:#466567;padding:7px 4px;font-size:8px;text-align:right}
+      .mp-table th:first-child,.mp-table th:nth-child(2),.mp-table td:first-child,.mp-table td:nth-child(2){text-align:left}
+      .mp-table td{padding:7px 4px;border-bottom:1px solid #e7eeee;text-align:right;vertical-align:middle;word-break:break-word}
+      .mp-table tr{break-inside:avoid;page-break-inside:avoid}.mp-table tr.major td{background:#eef8f6;font-weight:900}
+      .mp-dealer-name{font-size:14px;font-weight:900}.mp-dealer-card .mp-rate{font-size:18px}.mp-dealer-card.bad{border-left:4px solid #d9535f}.mp-dealer-card.warn{border-left:4px solid #d98916}.mp-dealer-card.good{border-left:4px solid #178f70}
+      .mp-group-total{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}.mp-group-total .mp-metric{padding:7px}
+      .mp-wave-card .mp-card-head{margin-bottom:4px}.mp-wave-tags{display:flex;gap:5px;flex-wrap:wrap}.mp-wave-tags span{padding:3px 6px;border-radius:99px;background:#eef7f5;color:#0c756f;font-size:9px;font-weight:800}
+      .mp-doc-footer{margin-top:14px;padding-top:9px;border-top:1px solid #d9e8e7;color:#698083;font-size:9px;text-align:center}
     }
     @media(max-width:1100px){.topbar{flex-direction:column}.controls{justify-content:flex-start}.hero-grid{grid-template-columns:1fr}.overview,.compare,.mix{grid-column:span 6}.mix{grid-column:1/-1}.product-kpis,.dimension-kpis{grid-template-columns:repeat(2,1fr)}.product-layout{grid-template-columns:1fr}.dimension-grid{grid-template-columns:1fr}.store-compare-groups{grid-template-columns:1fr}.wave-vertical{max-width:100%;min-width:0;overflow-x:auto}}
     @media(max-width:720px){.app{padding:20px 14px 32px}h1{font-size:25px}.hero{padding:21px}.hero-kpis{grid-template-columns:repeat(2,1fr)}.overview,.compare,.mix{grid-column:1/-1}.controls{width:100%}.segment{width:100%;order:3}.segment button{flex:1}.action{flex:1;justify-content:center}.footnote{flex-direction:column}.product-break,.analysis-break{align-items:flex-start;flex-direction:column}.product-kpis,.dimension-kpis{grid-template-columns:repeat(2,1fr)!important}.wave-context{grid-template-columns:1fr}.compare-cards,.store-triple{grid-template-columns:1fr}.matrix-row{grid-template-columns:62px 76px repeat(var(--group-count),58px 66px 58px 72px 86px)}.matrix-cell.sticky-b{left:62px}}
@@ -297,6 +335,10 @@
         <button class="action pdf" id="exportPdf" type="button" title="将当前看板完整导出为 PDF">
           <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v5h5M9.5 13h5M9.5 16h5"/></svg>
           导出 PDF
+        </button>
+        <button class="action mobile-pdf" id="exportMobilePdf" type="button" title="导出适合手机竖屏查看的 PDF">
+          <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/></svg>
+          手机 PDF
         </button>
       </div>
     </header>
@@ -412,6 +454,7 @@
       <div id="updatedAt">内置模版数据</div>
     </footer>
   </div>
+  <div class="mobile-pdf-view" id="mobilePdfView"></div>
   <div class="toast" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -692,6 +735,32 @@
       }catch(err){console.error(err);toast(`导出失败：${err.message||err}`)}finally{document.body.classList.remove("loading");$("exportPpt").lastChild.textContent=" 导出 PPT"}
     }
 
+    function buildMobilePdfView(){
+      const rows=selectedRows(),overall=aggregate(rows),managers=byManager(rows),date=new Date().toLocaleDateString("zh-CN"),source=safeText(state.source||"内置模版数据");
+      const metric=(label,value)=>`<div class="mp-metric"><span>${label}</span><strong>${value}</strong></div>`;
+      const kpi=(label,value,note)=>`<div class="mp-kpi"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`;
+      const signedMoney=value=>`${n(value)>=0?"+":"−"}${moneyShort(Math.abs(n(value)))}`;
+      const summaryCard=(label,cardRows)=>{const a=aggregate(cardRows),width=Math.min(Math.max(a.rate,0),1)*100;return `<article class="mp-summary-card"><div class="mp-card-head"><strong>${safeText(label)}</strong><span class="mp-rate">${cardRows.length&&a.target?pct(a.rate):"—"}</span></div><div class="mp-card-meta">${integer(cardRows.length)} 条经销商记录</div><div class="mp-metrics">${metric("签批指标",cardRows.length?moneyShort(a.target):"—")}${metric("订单金额",cardRows.length?moneyShort(a.actual):"—")}${metric("目标差额",cardRows.length?signedMoney(a.gap):"—")}${metric("参订 / 指标店",cardRows.length?`${integer(a.orderedStores)} / ${integer(a.targetStores)}`:"—")}</div><div class="mp-progress"><i style="width:${width}%"></i></div></article>`};
+      const groupCards=(state.mode==="AB"?["A组","B组"]:["A组"]).map(g=>summaryCard(g,rows.filter(r=>r.group===g))).join("");
+      const storeCards=[{label:"老次店铺",items:rows.filter(r=>String(r.storeType).includes("老"))},{label:"新开店",items:rows.filter(r=>String(r.storeType).includes("新"))}].map(x=>summaryCard(x.label,x.items)).join("");
+      const regionTable=regionRows=>{const list=byManager(regionRows);return `<table class="mp-table"><colgroup><col style="width:20%"><col style="width:18%"><col style="width:18%"><col style="width:14%"><col style="width:17%"><col style="width:13%"></colgroup><thead><tr><th>区经</th><th>指标</th><th>订单</th><th>达成率</th><th>参订/指标店</th><th>同比</th></tr></thead><tbody>${list.map(m=>`<tr><td><strong>${safeText(m.name)}</strong></td><td>${moneyShort(m.target)}</td><td>${moneyShort(m.actual)}</td><td><strong>${m.target?pct(m.rate):"—"}</strong></td><td>${integer(m.orderedStores)}/${integer(m.targetStores)}</td><td>${growthText(m.yoyGrowth)}</td></tr>`).join("")||`<tr><td colspan="6">当前口径下没有数据</td></tr>`}</tbody></table>`};
+      const regionScopes=[{label:"全部店铺",items:rows},{label:"老次店铺",items:rows.filter(r=>String(r.storeType).includes("老"))},{label:"新开店",items:rows.filter(r=>String(r.storeType).includes("新"))}].map(x=>`<div class="mp-scope"><h3>${x.label}</h3>${regionTable(x.items)}</div>`).join("");
+      const dealerRows=[...rows].sort((a,b)=>String(a.dealer).localeCompare(String(b.dealer),"zh-CN")||String(a.storeType).localeCompare(String(b.storeType),"zh-CN"));
+      const dealerCards=dealerRows.map(r=>`<article class="mp-dealer-card ${statusClass(n(r.rate))}"><div class="mp-card-head"><div><div class="mp-dealer-name">${safeText(r.dealer)}</div><div class="mp-card-meta">${safeText(r.manager)} · ${safeText(r.group)} · ${safeText(r.storeType)}</div></div><span class="mp-rate">${n(r.target)?pct(r.rate):"—"}</span></div><div class="mp-metrics">${metric("签批指标",moneyShort(r.target))}${metric("订单金额",moneyShort(r.actual))}${metric("目标差额",signedMoney(n(r.actual)-n(r.target)))}${metric("参订 / 指标店",`${integer(r.orderedStores)} / ${integer(r.targetStores)}`)}</div>${r.remark?`<div class="mp-card-meta" style="margin:8px 0 0">备注：${safeText(r.remark)}</div>`:""}</article>`).join("");
+
+      const skc=state.skc||{},total=skc.total||{},categories=[...(skc.categories||[])],items=[...(skc.items||[])];let groups=[...(skc.groups||[])];
+      if(!groups.length)groups=[{key:"ip",label:skc.ipLabel||"IP款",total:skc.ip||{}},{key:"other",label:"其他",total:skc.other||{}},{key:"total",label:"合计",total}];
+      groups.sort((a,b)=>{const rank=g=>/合计|汇总|总计/.test(g.label)?9:/IP/i.test(g.label)?0:/刘浩存|联名/.test(g.label)?1:g.label==="其他"?2:3;return rank(a)-rank(b)});
+      const getBlock=(row,g)=>row.blocks?.[g.key]||((g.key==="ip"&&row.ip)||(g.key==="other"&&row.other)||(/合计|汇总|总计/.test(g.label)&&row)||{});
+      const groupLabel=(g,index)=>{if(index===0&&!/^IP款/.test(g.label))return `IP款 · ${g.label}`;if(/联名/.test(g.label)){const name=g.label.replace(/明星|联名款|联名/g,"").trim();return name?`明星联名款 · ${name}`:"明星联名款"}return g.label};
+      const emptyGroupLabels=groups.filter(g=>!n(g.total?.skc)&&!n(g.total?.quantity)&&!n(g.total?.standard)).map((g,index)=>groupLabel(g,groups.indexOf(g)));
+      const activeGroups=groups.filter(g=>n(g.total?.skc)||n(g.total?.quantity)||n(g.total?.standard));
+      const productSections=activeGroups.map((g,index)=>{const productRows=[];categories.forEach(c=>{const block=getBlock(c,g);if(n(block.skc)||n(block.quantity)||n(block.standard))productRows.push({major:c.major,middle:"合计",block,majorRow:true});items.filter(x=>x.major===c.major).forEach(item=>{const b=getBlock(item,g);if(n(b.skc)||n(b.quantity)||n(b.standard))productRows.push({major:"",middle:item.middle,block:b,majorRow:false})})});const gt=g.total||{},emptyNote=index===0&&emptyGroupLabels.length?`<div class="mp-cover-note" style="margin-bottom:9px">本次数据中 ${emptyGroupLabels.map(safeText).join("、")} 为零值，已合并提示，不单独占页。</div>`:"";return `<section class="mp-section"><div class="mp-section-head"><h2>品类结构 · ${safeText(groupLabel(g,groups.indexOf(g)))}</h2><span>大类合计在前，随后展示全部非零中类</span></div>${emptyNote}<div class="mp-group-total">${metric("SKC",integer(gt.skc))}${metric("订货数量",integer(gt.quantity))}${metric("标准金额",moneyShort(gt.standard))}</div><table class="mp-table"><colgroup><col style="width:13%"><col style="width:21%"><col style="width:9%"><col style="width:15%"><col style="width:10%"><col style="width:20%"><col style="width:12%"></colgroup><thead><tr><th>大类</th><th>中类</th><th>SKC</th><th>数量</th><th>均深</th><th>标准金额</th><th>占比</th></tr></thead><tbody>${productRows.map(x=>`<tr class="${x.majorRow?"major":""}"><td>${safeText(x.major)}</td><td>${safeText(x.middle)}</td><td>${integer(x.block.skc)}</td><td>${integer(x.block.quantity)}</td><td>${n(x.block.depth).toFixed(1)}</td><td>${moneyShort(x.block.standard)}</td><td>${pct(x.block.share)}</td></tr>`).join("")}</tbody></table></section>`}).join("");
+      const wave=state.wave||{},wt=wave.total||{},waves=orderedWaves(wave.items||[]),brand=wave.brand||rows.find(r=>r.brand)?.brand||"d’zzit",season=wave.season||"26 冬";
+      const waveCards=waves.map(w=>`<article class="mp-wave-card"><div class="mp-card-head"><div class="mp-wave-tags"><span>${safeText(brand)}</span><span>${safeText(season)}</span><span>${safeText(String(w.wave).includes("配饰")?"配饰":w.theme)}</span></div><span class="mp-rate">${pct(w.share)}</span></div><div class="mp-dealer-name">${safeText(w.wave)}</div><div class="mp-metrics" style="margin-top:8px">${metric("订货数量",integer(w.quantity))}${metric("标准金额",moneyShort(w.standard))}${metric("成交金额",moneyShort(w.transaction))}${metric("成交 / 标准",n(w.standard)?pct(n(w.transaction)/n(w.standard)):"—")}</div><div class="mp-progress"><i style="width:${Math.min(Math.max(n(w.share),0),1)*100}%"></i></div></article>`).join("");
+      $("mobilePdfView").innerHTML=`<section class="mp-page mp-cover"><div class="mp-eyebrow">Mobile Dealer Performance Report</div><h1>经销商达成率汇总看板</h1><div class="mp-meta"><span>${modeName()}</span><span>·</span><span>${source}</span><span>·</span><span>${date}</span></div><div class="mp-hero"><h2>${modeName()}整体达成 ${pct(overall.rate)}</h2><p>${overall.rate>=1?`已超过目标 ${moneyShort(overall.gap)}`:`距离目标仍差 ${moneyShort(Math.abs(overall.gap))}`}；当前共纳入 ${integer(rows.length)} 条经销商记录，${integer(overall.hit)} 家已达标。</p></div><div class="mp-kpi-grid">${kpi("签批指标",moneyShort(overall.target),"26 冬折后金额")}${kpi("订单金额",moneyShort(overall.actual),"当前订货结果")}${kpi("金额达成率",pct(overall.rate),`${integer(overall.hit)} 家已达标`)}${kpi("订货店铺",`${integer(overall.orderedStores)} / ${integer(overall.targetStores)}`,`覆盖率 ${pct(overall.storeRate)}`)}</div><div class="mp-cover-note">本文件为手机竖屏查看版：使用单列卡片、纵向品类分组和更大字号；金额单位沿用网页看板，货品数据不随 A/B 组切换。</div></section><section class="mp-section"><div class="mp-section-head"><h2>分组与店铺结构</h2><span>A/B 组及老次、新开店铺；全部店铺见封面</span></div>${groupCards}${storeCards}</section><section class="mp-section"><div class="mp-section-head"><h2>区经多维达成分析</h2><span>全部店铺 → 老次店铺 → 新开店</span></div>${regionScopes}</section><section class="mp-section"><div class="mp-section-head"><h2>经销商明细</h2><span>${integer(dealerRows.length)} 条记录 · 经销商优先排序</span></div>${dealerCards}</section>${productSections}<section class="mp-section"><div class="mp-section-head"><h2>主题与波段表现</h2><span>${safeText(brand)} · ${safeText(season)} · 标准金额 ${moneyShort(wt.standard)}</span></div>${waveCards}<div class="mp-doc-footer">经销商达成率汇总看板 · 手机 PDF</div></section>`;
+    }
+
     async function exportPdf(){
       const button=$("exportPdf"),originalTitle=document.title;
       document.body.classList.add("loading");button.lastChild.textContent=" 准备中…";
@@ -706,13 +775,30 @@
       }
     }
 
+    async function exportMobilePdf(){
+      const button=$("exportMobilePdf"),originalTitle=document.title;
+      document.body.classList.add("loading");button.lastChild.textContent=" 准备中…";
+      try{
+        buildMobilePdfView();
+        const date=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}).replaceAll("/","-");
+        document.title=`经销商达成率汇总看板_${state.mode}_手机竖版_${date}`;document.body.classList.add("mobile-pdf-export");
+        toast("请在打印窗口选择“另存为 PDF”并保存");
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        window.print();
+      }catch(err){console.error(err);toast(`手机 PDF 导出失败：${err.message||err}`)}finally{
+        document.title=originalTitle;document.body.classList.remove("loading","mobile-pdf-export");button.lastChild.textContent=" 手机 PDF";
+      }
+    }
+
     document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.mode;render()}));
     document.querySelectorAll("[data-detail-sort]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.detailSort;if(state.detailSort===key)state.detailSortDir=state.detailSortDir==="asc"?"desc":"asc";else{state.detailSort=key;state.detailSortDir="asc"}renderTable()}));
     $("search").addEventListener("input",e=>{state.query=e.target.value;renderTable()});$("belowOnly").addEventListener("change",e=>{state.belowOnly=e.target.checked;renderTable()});
     $("excelFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=parseWorkbook(await file.arrayBuffer(),file.name);state.rows=parsed.rows;if(parsed.skc)state.skc=parsed.skc;if(parsed.wave)state.wave=parsed.wave;state.source=parsed.source;$("updatedAt").textContent=`已导入：${file.name} · ${new Date().toLocaleString("zh-CN")}`;render();toast(`已载入 ${parsed.rows.length} 条经销商记录及货品分析`)}catch(err){console.error(err);toast(err.message||"Excel 读取失败")}finally{e.target.value=""}});
     $("exportPpt").addEventListener("click",exportPpt);
     $("exportPdf").addEventListener("click",exportPdf);
+    $("exportMobilePdf").addEventListener("click",exportMobilePdf);
     render();
+    if(new URLSearchParams(location.search).get("print")==="mobile"){buildMobilePdfView();document.body.classList.add("mobile-pdf-export")}
   </script>
 </body>
 </html>
